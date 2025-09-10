@@ -149,9 +149,12 @@ void MainWindow::onDataReceived()
         qDebug() << jsonString;
 
         QString destCountry = ui->comboBoxDestinationCountry->currentText().split(",")[2].trimmed();
+        double amount = ui->dSBAmountToConvert->value();
 
         double exchangeRate = jsonObj["conversion_rates"].toObject()[destCountry].toDouble();
-        ui->labelExRate->setText(QString::number(exchangeRate));
+
+        double convertedAmount = amount * exchangeRate;
+        ui->labelExRate->setText(QString::number(convertedAmount));
     }
     else {
         qDebug() << "Network Error: " << reply->errorString();

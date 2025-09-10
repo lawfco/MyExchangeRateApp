@@ -12,6 +12,7 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QComboBox>
+#include <QtWidgets/QDoubleSpinBox>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
@@ -27,7 +28,7 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
-    QVBoxLayout *verticalLayout_2;
+    QWidget *widget;
     QVBoxLayout *verticalLayout;
     QHBoxLayout *horizontalLayout;
     QLabel *labelSourceCountry;
@@ -37,6 +38,10 @@ public:
     QLabel *labelDestinationCountry;
     QComboBox *comboBoxDestinationCountry;
     QSpacerItem *verticalSpacer_2;
+    QHBoxLayout *horizontalLayout_4;
+    QLabel *label;
+    QDoubleSpinBox *dSBAmountToConvert;
+    QSpacerItem *verticalSpacer_4;
     QPushButton *buttonGetRate;
     QHBoxLayout *horizontalLayout_3;
     QLabel *labelExRate;
@@ -48,16 +53,18 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(609, 322);
+        MainWindow->resize(629, 380);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
-        verticalLayout_2 = new QVBoxLayout(centralwidget);
-        verticalLayout_2->setObjectName("verticalLayout_2");
-        verticalLayout = new QVBoxLayout();
+        widget = new QWidget(centralwidget);
+        widget->setObjectName("widget");
+        widget->setGeometry(QRect(8, 8, 611, 341));
+        verticalLayout = new QVBoxLayout(widget);
         verticalLayout->setObjectName("verticalLayout");
+        verticalLayout->setContentsMargins(0, 0, 0, 0);
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName("horizontalLayout");
-        labelSourceCountry = new QLabel(centralwidget);
+        labelSourceCountry = new QLabel(widget);
         labelSourceCountry->setObjectName("labelSourceCountry");
         labelSourceCountry->setMinimumSize(QSize(200, 0));
         labelSourceCountry->setMaximumSize(QSize(200, 16777215));
@@ -67,7 +74,7 @@ public:
 
         horizontalLayout->addWidget(labelSourceCountry);
 
-        comboBoxSourceCountry = new QComboBox(centralwidget);
+        comboBoxSourceCountry = new QComboBox(widget);
         comboBoxSourceCountry->setObjectName("comboBoxSourceCountry");
         comboBoxSourceCountry->setMinimumSize(QSize(0, 30));
         comboBoxSourceCountry->setMaximumSize(QSize(16777215, 30));
@@ -83,7 +90,7 @@ public:
 
         horizontalLayout_2 = new QHBoxLayout();
         horizontalLayout_2->setObjectName("horizontalLayout_2");
-        labelDestinationCountry = new QLabel(centralwidget);
+        labelDestinationCountry = new QLabel(widget);
         labelDestinationCountry->setObjectName("labelDestinationCountry");
         labelDestinationCountry->setMinimumSize(QSize(200, 0));
         labelDestinationCountry->setMaximumSize(QSize(200, 16777215));
@@ -91,7 +98,7 @@ public:
 
         horizontalLayout_2->addWidget(labelDestinationCountry);
 
-        comboBoxDestinationCountry = new QComboBox(centralwidget);
+        comboBoxDestinationCountry = new QComboBox(widget);
         comboBoxDestinationCountry->setObjectName("comboBoxDestinationCountry");
         comboBoxDestinationCountry->setMinimumSize(QSize(0, 30));
         comboBoxDestinationCountry->setMaximumSize(QSize(16777215, 30));
@@ -105,18 +112,39 @@ public:
 
         verticalLayout->addItem(verticalSpacer_2);
 
-        buttonGetRate = new QPushButton(centralwidget);
+        horizontalLayout_4 = new QHBoxLayout();
+        horizontalLayout_4->setObjectName("horizontalLayout_4");
+        label = new QLabel(widget);
+        label->setObjectName("label");
+        label->setMinimumSize(QSize(200, 0));
+        label->setMaximumSize(QSize(200, 16777215));
+        label->setFont(font);
+
+        horizontalLayout_4->addWidget(label);
+
+        dSBAmountToConvert = new QDoubleSpinBox(widget);
+        dSBAmountToConvert->setObjectName("dSBAmountToConvert");
+        dSBAmountToConvert->setMinimumSize(QSize(0, 30));
+        dSBAmountToConvert->setMaximumSize(QSize(16777215, 30));
+
+        horizontalLayout_4->addWidget(dSBAmountToConvert);
+
+
+        verticalLayout->addLayout(horizontalLayout_4);
+
+        verticalSpacer_4 = new QSpacerItem(20, 25, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Fixed);
+
+        verticalLayout->addItem(verticalSpacer_4);
+
+        buttonGetRate = new QPushButton(widget);
         buttonGetRate->setObjectName("buttonGetRate");
-        buttonGetRate->setMaximumSize(QSize(100, 16777215));
+        buttonGetRate->setMaximumSize(QSize(150, 16777215));
 
         verticalLayout->addWidget(buttonGetRate);
 
-
-        verticalLayout_2->addLayout(verticalLayout);
-
         horizontalLayout_3 = new QHBoxLayout();
         horizontalLayout_3->setObjectName("horizontalLayout_3");
-        labelExRate = new QLabel(centralwidget);
+        labelExRate = new QLabel(widget);
         labelExRate->setObjectName("labelExRate");
         QFont font1;
         font1.setPointSize(20);
@@ -130,11 +158,11 @@ public:
         horizontalLayout_3->addItem(horizontalSpacer);
 
 
-        verticalLayout_2->addLayout(horizontalLayout_3);
+        verticalLayout->addLayout(horizontalLayout_3);
 
-        verticalSpacer_3 = new QSpacerItem(28, 122, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+        verticalSpacer_3 = new QSpacerItem(25, 39, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
-        verticalLayout_2->addItem(verticalSpacer_3);
+        verticalLayout->addItem(verticalSpacer_3);
 
         MainWindow->setCentralWidget(centralwidget);
         statusbar = new QStatusBar(MainWindow);
@@ -151,7 +179,8 @@ public:
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         labelSourceCountry->setText(QCoreApplication::translate("MainWindow", "Source Country", nullptr));
         labelDestinationCountry->setText(QCoreApplication::translate("MainWindow", "Destination Country", nullptr));
-        buttonGetRate->setText(QCoreApplication::translate("MainWindow", "GetRate", nullptr));
+        label->setText(QCoreApplication::translate("MainWindow", "Exchange Amount", nullptr));
+        buttonGetRate->setText(QCoreApplication::translate("MainWindow", "Get Converted Amount", nullptr));
         labelExRate->setText(QString());
     } // retranslateUi
 
